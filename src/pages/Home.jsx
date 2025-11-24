@@ -5,11 +5,11 @@ function Home() {
   return (
     <>
       {/*landing section */}
-      <div style={{ height: '90vh', backgroundImage: 'url("https://growresearchanalyst.com/assets/images/page-header-default.jpg")', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }} className='d-flex justify-content-center align-items-center'>
+      <div style={{ height: '90vh', backgroundImage: 'url("https://media.istockphoto.com/id/1987101391/photo/team-of-happy-entrepreneurs-talking-on-a-meeting-in-the-office.jpg?s=612x612&w=0&k=20&c=4EvDnzPmKA8dKsSqSCOPR0B2DCbH8oRtO0S3MqGDTp4=")', backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed' }} className='d-flex justify-content-center align-items-center'>
         <div className='row container-fluid'>
           <div className="col-md-4"></div>
-          <div className="col-md-4 rounded shadow p-5 text-light" style={{ backgroundColor: 'rgb(225,225,225,0.6' }}>
-            <h3>Desgned to get hired.
+          <div className="col-md-4 rounded shadow p-5 text-dark" style={{ backgroundColor: 'rgb(225,225,225,0.6' }}>
+            <h3>Designed to get hired.
               Your skills, your story,
               your next job - all in one.
             </h3>

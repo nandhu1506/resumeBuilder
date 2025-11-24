@@ -1,32 +1,36 @@
 import { Box, Button, Divider, Paper, Stack } from '@mui/material'
 import React from 'react'
 
-function Preview() {
+function Preview({resumeDetailes}) {
   return (
     <>
       <Box component="section">
         <Paper elevation={3} className='m-5 text-center p-5'>
-          <h2>Name</h2>
-          <h5>Job Titke</h5>
-          <p><span>Location</span> | <span>email</span> | <span>Phone</span></p>
+          <h2>{resumeDetailes?.fullName}</h2>
+          <h5>{resumeDetailes?.jobTitle}</h5>
+          <p><span>{resumeDetailes?.location}</span> | <span>{resumeDetailes?.email}</span> | <span>{resumeDetailes?.phone}</span></p>
           <p>
-            <a href="" target='_blank' className='me-1'>GitHub</a>
-            <a href="" target='_blank' className='mx-1'>LinkedIn</a>
-            <a href="" target='_blank' className='ms-1'>PortFolio</a>
+            <a href={resumeDetailes?.github} target='_blank' className='me-1'>{resumeDetailes?.github}</a>
+            <a href={resumeDetailes?.linkedin} target='_blank' className='mx-1'>{resumeDetailes?.linkedin}</a>
+            <a href={resumeDetailes?.portfolio} target='_blank' className='ms-1'>{resumeDetailes?.portfolio}</a>
           </p>
           <Divider sx={{fontSize:'25px'}}>Summary</Divider>
-          <p style={{textAlign:'justify'}}>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque tempora neque nam nisi veritatis incidunt ullam repellat molestiae, ab provident et aliquam rerum. Rerum eligendi, illo mollitia a fugit doloribus.
-          Nulla tempore magni, placeat, numquam non nam at assumenda, quia aut ipsum officia soluta deleniti? Quam, asperiores amet provident dignissimos doloremque voluptate voluptates ullam aliquam sint, dicta reiciendis rem nisi.</p>
+          <p style={{textAlign:'justify'}}>{resumeDetailes?.summary}</p>
           <Divider sx={{fontSize:'25px'}}>Education</Divider>
-          <h5>Course</h5>
-          <p><span>College</span> | <span>University</span> | <span>Year</span></p>
+          <h5>{resumeDetailes?.course}</h5>
+          <p><span>{resumeDetailes?.college}</span> | <span>{resumeDetailes?.university}</span> | <span>{resumeDetailes?.passoutYear}</span></p>
           <Divider sx={{fontSize:'25px'}}>Work Experience</Divider>
-          <h5>Job Type</h5>
-          <p><span>company</span> | <span>Location</span> | <span>Duration</span></p>
+          <h5>{resumeDetailes?.jobType}</h5>
+          <p><span>{resumeDetailes?.company}</span> | <span>{resumeDetailes?.cLocation}</span> | <span>{resumeDetailes?.duration}</span></p>
           <Divider sx={{fontSize:'25px'}}>Skills</Divider>
+          
           <Stack direction={'row'} justifyContent={'space-evenly'} sx={{flexWrap:'wrap',gap:'10px',my:2}}>
             {/* duplicated */}
-            <Button variant='contained'>Node</Button>
+            {
+              resumeDetailes?.skills?.map(item=>(
+              <Button key={item} variant='contained'>{item}</Button>
+            ))
+            }
           </Stack>
 
         </Paper>
